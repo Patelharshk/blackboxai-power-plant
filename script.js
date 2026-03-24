@@ -13,6 +13,17 @@ document.addEventListener('DOMContentLoaded', function() {
     initAOS();
     initAchievementsSlider();
     initSmoothScroll();
+    
+    // Robust media initialization
+    function ensureMediaReady() {
+      if (typeof window.openMediaModal === 'function') {
+        console.log('✅ Media system ready');
+        window.renderMediaGallery();
+        return;
+      }
+      setTimeout(ensureMediaReady, 50);
+    }
+    ensureMediaReady();
 });
 
 // ============================================
